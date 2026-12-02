@@ -18,7 +18,7 @@ function App() {
         <Navbar />
         <Routes>
           <Route path="/" element={<Catalog />} />
-          <Route path="/books/:id" element={<BookDetail />} />
+          <Route path="/libro" element={<BookDetail />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/mis-prestamos" element={<PrivateRoute><MyLoans /></PrivateRoute>} />

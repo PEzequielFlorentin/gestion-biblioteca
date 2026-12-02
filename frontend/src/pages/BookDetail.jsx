@@ -1,22 +1,30 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { getBookById, createLoan } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import Loading from '../components/Loading';
 
 const BookDetail = () => {
-  const { id } = useParams();
+  const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const bookId = location.state?.bookId;
+
   const [book, setBook] = useState(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
+    // Si no hay bookId (ej: el usuario recargó la página), redirigir al catálogo
+    if (!bookId) {
+      navigate('/', { replace: true });
+      return;
+    }
+
     const fetchBook = async () => {
       try {
-        const data = await getBookById(id);
+        const data = await getBookById(bookId);
         setBook(data);
       } catch (err) {
         setError(err.message);
@@ -25,7 +33,7 @@ const BookDetail = () => {
       }
     };
     fetchBook();
-  }, [id]);
+  }, [bookId, navigate]);
 
   const handleLoan = async () => {
     if (!user) {
@@ -35,9 +43,9 @@ const BookDetail = () => {
     setMessage('');
     setError('');
     try {
-      await createLoan(id);
+      await createLoan(bookId);
       setMessage('✅ Préstamo solicitado correctamente');
-      const updated = await getBookById(id);
+      const updated = await getBookById(bookId);
       setBook(updated);
     } catch (err) {
       setError(err.message);

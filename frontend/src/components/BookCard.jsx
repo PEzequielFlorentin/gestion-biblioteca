@@ -1,14 +1,24 @@
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
-const BookCard = ({ book }) => (
-  <div style={styles.card}>
-    <h3 style={styles.title}>{book.title}</h3>
-    <p style={styles.text}>✍️ {book.author?.name}</p>
-    <p style={styles.text}>🏷️ {book.genre?.name}</p>
-    <p style={styles.text}>📦 Stock: {book.stock}</p>
-    <Link to={`/books/${book._id}`} style={styles.link}>Ver detalle</Link>
-  </div>
-);
+const BookCard = ({ book }) => {
+  const navigate = useNavigate();
+
+  const handleClick = () => {
+    navigate('/libro', { state: { bookId: book._id } });
+  };
+
+  return (
+    <div style={styles.card}>
+      <h3 style={styles.title}>{book.title}</h3>
+      <p style={styles.text}>✍️ {book.author?.name}</p>
+      <p style={styles.text}>🏷️ {book.genre?.name}</p>
+      <p style={styles.text}>📦 Stock: {book.stock}</p>
+      <button onClick={handleClick} style={styles.link}>
+        Ver detalle
+      </button>
+    </div>
+  );
+};
 
 const styles = {
   card: {
@@ -24,8 +34,13 @@ const styles = {
     display: 'inline-block',
     marginTop: '0.5rem',
     color: '#2980b9',
-    textDecoration: 'none',
+    background: 'none',
+    border: 'none',
+    padding: 0,
+    cursor: 'pointer',
     fontWeight: 'bold',
+    fontSize: '1rem',
+    textDecoration: 'underline',
   },
 };
 
